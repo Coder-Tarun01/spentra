@@ -142,6 +142,15 @@ class TransactionCreate(BaseModel):
         default=None,
         description="Transaction timestamp. Defaults to now in the app timezone.",
     )
+    source_ref: str | None = Field(
+        default=None,
+        max_length=255,
+        description=(
+            "Fingerprint of the source message (SMS). Sending the same reference "
+            "twice is idempotent: the already stored transaction is returned "
+            "instead of creating a duplicate. Manual entries omit it."
+        ),
+    )
 
     @field_validator("title", "category")
     @classmethod
@@ -183,6 +192,7 @@ class TransactionOut(BaseModel):
     type: TransactionType
     date: datetime
     created_at: datetime
+    source_ref: str | None = None
 
 
 class TransactionFilters(BaseModel):

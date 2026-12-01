@@ -1,6 +1,0 @@
-﻿8000 PIL=8172 wslrelay
-8000 PIL=14208 com.docker.backend
-5432 PIL=8172 wslrelay
-5432 PIL=14208 com.docker.backend
-8000 PIL=8172 wslrelay
-5432 PIL=8172 wslrelay

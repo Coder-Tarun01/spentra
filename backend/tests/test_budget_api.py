@@ -47,8 +47,11 @@ class TestDailyBudget:
         assert body["today"]["expense_count"] == 2
         assert body["today"]["remaining"] == round(per_day - 600, 2)
         assert len(body["today_transactions"]) == 2
-        assert body["monthly_spent"] == 1599.0
-        assert body["monthly_remaining"] == round(30000 - 1599, 2)
+        # "Yesterday" belongs to the previous month when today is the 1st.
+        yesterday = today - timedelta(days=1)
+        expected_monthly = 600.0 + (999.0 if yesterday.month == today.month else 0.0)
+        assert body["monthly_spent"] == expected_monthly
+        assert body["monthly_remaining"] == round(30000 - expected_monthly, 2)
 
     def test_income_does_not_consume_the_daily_budget(self, client):
         _add(client, title="Freelance", amount=5000, category="Freelance", type="income")

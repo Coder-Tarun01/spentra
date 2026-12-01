@@ -179,18 +179,14 @@ export function SpentraProvider({ children }) {
         const currentEnvelope = await api.fetchTransactions({ limit: 500 });
         const existingList = currentEnvelope?.items || [];
 
-        const isDuplicate = (newTxn) => {
-          return existingList.some((old) => {
-            const sameAmount = Math.abs(Number(old.amount) - Number(newTxn.amount)) < 0.01;
-            const sameType = (old.type || '').toLowerCase() === (newTxn.type || '').toLowerCase();
-            const sameTitle = (old.title || '').trim().toLowerCase() === (newTxn.title || '').trim().toLowerCase();
-            const oldTime = new Date(old.date).getTime();
-            const newTime = new Date(newTxn.date).getTime();
-            const dateDiff = Math.abs(oldTime - newTime);
-            // Real duplicate: same amount, same type, same title AND within 5 minutes (or same raw timestamp)
-            return sameAmount && sameType && sameTitle && dateDiff < 300000;
-          });
-        };
+        // The API keeps one row per `source_ref` (a fingerprint of the SMS), so a
+        // re-scan can never duplicate a payment. This local set is only a fast
+        // path for the page we already loaded - the server stays authoritative.
+        const existingRefs = new Set(
+          existingList.map((old) => old.source_ref).filter(Boolean),
+        );
+        const isDuplicate = (newTxn) =>
+          Boolean(newTxn.sourceRef) && existingRefs.has(newTxn.sourceRef);
 
         for (const txn of txns) {
           if (isDuplicate(txn)) {
@@ -202,10 +198,12 @@ export function SpentraProvider({ children }) {
             category: txn.category || 'Other',
             type: txn.type || 'expense',
             date: txn.date || new Date().toISOString(),
+            source_ref: txn.sourceRef || undefined,
           });
           count++;
-          // Add newly created to existingList to prevent intra-batch dupes
-          existingList.push({ ...txn, amount: Number(txn.amount) });
+          if (txn.sourceRef) {
+            existingRefs.add(txn.sourceRef);
+          }
         }
         if (count > 0) {
           await reloadSummaries();

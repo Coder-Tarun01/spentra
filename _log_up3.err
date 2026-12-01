@@ -1,7 +1,0 @@
- Container spentra-db-1 Running 
- Container spentra-api-1 Recreate 
- Container spentra-api-1 Recreated 
- Container spentra-db-1 Waiting 
- Container spentra-db-1 Healthy 
- Container spentra-api-1 Starting 
- Container spentra-api-1 Started 

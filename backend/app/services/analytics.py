@@ -206,17 +206,30 @@ def savings_streak_days(
 ) -> int:
     """Consecutive days (ending yesterday) that stayed inside the daily limit.
 
-    A day with no spending counts as a kept day.  The streak stops at the
-    first day that exceeded the allowance or when the lookback window ends.
+    A day with no spending counts as a kept day, but days *before the account's
+    first transaction* are not counted - a brand-new user must not start with a
+    180-day streak.  The streak stops at the first day that exceeded the
+    allowance or when the lookback window ends.
     """
     if per_day_budget <= 0:
         return 0
 
-    start = today - timedelta(days=max_lookback)
-    totals = daily_expense_totals(db, user_id, start, today - timedelta(days=1))
+    first_entry = db.execute(
+        select(func.min(Transaction.date)).where(Transaction.user_id == user_id)
+    ).scalar()
+    if first_entry is None:
+        return 0
+
+    first_day = first_entry.date() if isinstance(first_entry, datetime) else first_entry
+    yesterday = today - timedelta(days=1)
+    start = max(today - timedelta(days=max_lookback), first_day)
+    if start > yesterday:
+        return 0
+
+    totals = daily_expense_totals(db, user_id, start, yesterday)
 
     streak = 0
-    cursor = today - timedelta(days=1)
+    cursor = yesterday
     while cursor >= start and streak < max_lookback:
         if totals.get(cursor, 0.0) <= per_day_budget:
             streak += 1

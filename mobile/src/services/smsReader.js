@@ -160,6 +160,10 @@ export function parseSmsText(body, dateMs, address = '') {
   const category = guessCategory(title, body);
   const txnDate = dateMs ? new Date(dateMs).toISOString() : new Date().toISOString();
 
+  // Same fingerprint the native parser builds: "timestamp|sender|normalised body".
+  // The API stores one row per fingerprint, which keeps re-imports idempotent.
+  const sourceRef = `${dateMs}|${address}|${body.replace(/\s+/g, ' ').trim().slice(0, 120)}`;
+
   return {
     title,
     amount,
@@ -167,6 +171,7 @@ export function parseSmsText(body, dateMs, address = '') {
     type,
     date: txnDate,
     rawSms: body.slice(0, 160),
+    sourceRef,
     source: 'sms',
   };
 }
@@ -225,13 +230,15 @@ export async function fetchParsedBankSms(limit = 2000) {
     throw new Error('READ_SMS permission was denied by user.');
   }
 
+  await requestContactsPermission();
+
   const rawMessages = await SmsReaderModule.readBankSms({ limit });
   const parsedTransactions = [];
 
   for (const sms of rawMessages) {
     const parsed = parseSmsText(sms.body, sms.date, sms.address);
     if (parsed) {
-      parsedTransactions.push(parsed);
+      parsedTransactions.push(await applyContactName(parsed, sms.body, sms.address));
     }
   }
 
@@ -269,4 +276,95 @@ export function subscribeToSmsEvents(onTransactionReceived) {
   return () => {
     subscription.remove();
   };
+}
+
+/* ------------------------------------------------------------------------- *
+ * Contacts integration
+ *
+ * Bank / UPI SMS usually identify the other party by phone number - sometimes
+ * hidden inside a VPA such as `9876543210@ybl`. When that number belongs to a
+ * saved contact we use the contact name as the transaction title, so the ledger
+ * reads "Rahul Sharma" instead of "UPI Payment".
+ * ------------------------------------------------------------------------- */
+
+export const PERM_READ_CONTACTS =
+  PermissionsAndroid?.PERMISSIONS?.READ_CONTACTS || 'android.permission.READ_CONTACTS';
+
+/** True when the address book can be read (Android only). */
+export async function checkContactsPermission() {
+  if (Platform.OS !== 'android') {
+    return false;
+  }
+  try {
+    return Boolean(await PermissionsAndroid.check(PERM_READ_CONTACTS));
+  } catch (err) {
+    return false;
+  }
+}
+
+/**
+ * Requests READ_CONTACTS. Contact names are an enhancement, so a denial is not
+ * treated as an error - transactions simply keep the parsed merchant title.
+ */
+export async function requestContactsPermission() {
+  if (Platform.OS !== 'android') {
+    return false;
+  }
+  try {
+    if (await checkContactsPermission()) {
+      return true;
+    }
+    const result = await PermissionsAndroid.request(PERM_READ_CONTACTS);
+    return result === PermissionsAndroid.RESULTS.GRANTED;
+  } catch (err) {
+    return false;
+  }
+}
+
+/**
+ * Extracts 10 digit Indian mobile numbers from free text (deduplicated).
+ * Handles `+91 98765 43210`, `9876543210` and VPA local parts
+ * like `9876543210@ybl`; short numbers such as amounts are ignored.
+ */
+export function extractPhoneNumbers(text) {
+  if (!text || typeof text !== 'string') {
+    return [];
+  }
+  const matches = text.match(/(?:\+?91[\s-]?)?\d[\d\s-]{8,}\d/g) || [];
+  const numbers = matches
+    .map((value) => value.replace(/\D/g, ''))
+    .filter((digits) => digits.length >= 10 && digits.length <= 13)
+    .map((digits) => digits.slice(-10));
+  return [...new Set(numbers)];
+}
+
+/** Resolves a single number to a contact name, or null when unknown. */
+export async function resolveContactName(number) {
+  if (Platform.OS !== 'android' || !SmsReaderModule?.resolveContactName) {
+    return null;
+  }
+  try {
+    return (await SmsReaderModule.resolveContactName(String(number))) || null;
+  } catch (err) {
+    return null;
+  }
+}
+
+/**
+ * Replaces the parsed merchant title with the saved contact name when one of the
+ * numbers in the message belongs to the address book. The original merchant is
+ * kept on `merchantTitle` for reference.
+ */
+export async function applyContactName(transaction, body, address = '') {
+  if (!transaction) {
+    return transaction;
+  }
+  const candidates = extractPhoneNumbers(`${body || ''} ${address || ''}`).slice(0, 3);
+  for (const number of candidates) {
+    const name = await resolveContactName(number);
+    if (name) {
+      return { ...transaction, title: name, contactName: name, merchantTitle: transaction.title };
+    }
+  }
+  return transaction;
 }

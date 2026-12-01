@@ -1,2 +1,28 @@
-to run backend:-
-cd backend && .\.venv\Scripts\uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+﻿Spentra - quick run notes
+=========================
+Full guide: README.md   |   Containers: docker-compose.yml
+
+Backend (local Python)
+----------------------
+    cd backend
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    pip install -r requirements-dev.txt
+    copy .env.example .env
+    .\.venv\Scripts\uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+    or simply:  powershell -NoProfile -ExecutionPolicy Bypass -File ..\start_backend.ps1
+
+Backend (Docker - no local Python or PostgreSQL needed)
+-------------------------------------------------------
+    docker compose up --build -d                 # API + PostgreSQL on :8000
+    docker compose --profile test run --rm api-test
+
+Mobile (Expo)
+-------------
+    cd mobile
+    npm install
+    npx expo start
+
+    physical device over USB (adb tunnel + Metro + API):
+    powershell -NoProfile -ExecutionPolicy Bypass -File ..\run_on_phone.ps1

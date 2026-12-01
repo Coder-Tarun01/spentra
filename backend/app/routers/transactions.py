@@ -18,8 +18,7 @@ from ..schemas import (
 )
 from ..services import analytics
 from ..services.categories import DEFAULT_CATEGORIES
-import asyncio
-from ..services.websocket_manager import ws_manager
+from ..services.websocket_manager import broadcast_from_thread
 from ..services.transactions import (
     create_transaction,
     delete_transaction,
@@ -82,10 +81,9 @@ def add_transaction(
 ) -> TransactionOut:
     """Create a new income or expense transaction."""
     transaction = create_transaction(db, user, payload)
-    try:
-        asyncio.create_task(ws_manager.broadcast({"event": "transaction_created", "id": transaction.id, "user_id": user.id}))
-    except Exception:
-        pass
+    broadcast_from_thread(
+        {"event": "transaction_created", "id": transaction.id, "user_id": user.id}
+    )
     return TransactionOut.model_validate(transaction)
 
 
@@ -116,10 +114,9 @@ def patch_transaction(
             status_code=status.HTTP_404_NOT_FOUND, detail="Transaction not found"
         )
     updated = update_transaction(db, transaction, payload)
-    try:
-        asyncio.create_task(ws_manager.broadcast({"event": "transaction_updated", "id": transaction.id, "user_id": user.id}))
-    except Exception:
-        pass
+    broadcast_from_thread(
+        {"event": "transaction_updated", "id": transaction.id, "user_id": user.id}
+    )
     return TransactionOut.model_validate(updated)
 
 
@@ -134,8 +131,7 @@ def remove_transaction(
             status_code=status.HTTP_404_NOT_FOUND, detail="Transaction not found"
         )
     delete_transaction(db, transaction)
-    try:
-        asyncio.create_task(ws_manager.broadcast({"event": "transaction_deleted", "id": transaction_id, "user_id": user.id}))
-    except Exception:
-        pass
+    broadcast_from_thread(
+        {"event": "transaction_deleted", "id": transaction_id, "user_id": user.id}
+    )
     return MessageOut(message=f"Transaction {transaction_id} deleted")

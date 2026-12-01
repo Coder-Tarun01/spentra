@@ -28,3 +28,21 @@ class ConnectionManager:
 
 ws_manager = ConnectionManager()
 
+
+def broadcast_from_thread(message: dict[str, Any]) -> None:
+    """Schedule :meth:`ConnectionManager.broadcast` from a sync endpoint.
+
+    FastAPI runs plain ``def`` endpoints in a worker thread, where
+    ``asyncio.create_task`` raises "no running event loop" - which is why live
+    updates were silently dropped before.  ``anyio.from_thread.run`` hands the
+    coroutine back to the event loop that owns the WebSockets.
+
+    Notifications are best-effort: a failure here must never break the request.
+    """
+    try:
+        from anyio import from_thread
+
+        from_thread.run(ws_manager.broadcast, message)
+    except Exception:  # noqa: BLE001 - realtime updates are optional
+        pass
+

@@ -25,7 +25,12 @@ def test_seed_demo_data_creates_salary_and_expenses(db, user, monkeypatch):
     assert "Monthly Salary Credit" in titles
 
     today_rows = [row for row in rows if row.date.date() == today_local()]
-    assert len(today_rows) == 4
+    # Demo rows dated "today", plus the salary credit when today is the 1st
+    # (the salary is always posted on day 1 of the month).
+    expected_today = sum(1 for row in DEMO_TRANSACTIONS if row[4] == 0) + (
+        1 if today_local().day == 1 else 0
+    )
+    assert len(today_rows) == expected_today
 
 
 def test_seed_demo_data_is_idempotent(db, user, monkeypatch):

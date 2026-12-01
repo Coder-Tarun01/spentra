@@ -81,6 +81,10 @@ class Transaction(Base):
             "type IN ('income', 'expense')", name="ck_transactions_type_valid"
         ),
         CheckConstraint("amount > 0", name="ck_transactions_amount_positive"),
+        # One stored row per source message. The reference is a fingerprint of the
+        # SMS that produced the transaction, so re-scanning the inbox (or the
+        # native receiver racing the JS importer) can never double-book it.
+        UniqueConstraint("user_id", "source_ref", name="uq_transactions_user_source_ref"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
@@ -99,6 +103,9 @@ class Transaction(Base):
     )
     date: Mapped[datetime] = mapped_column(
         DateTime, nullable=False, index=True, default=now_local
+    )
+    source_ref: Mapped[str | None] = mapped_column(
+        String(255), nullable=True, index=True
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime, nullable=False, default=now_local
