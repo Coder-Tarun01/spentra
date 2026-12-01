@@ -1,0 +1,21 @@
+# Spentra - development override (hot reload)
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+#
+# Only overrides what differs from the production-ish default stack:
+#   * the API source is bind-mounted and uvicorn runs with --reload
+#   * the mobile sources are bind-mounted, keeping the image's node_modules
+#     in an anonymous volume so `npm install` is not repeated on every start
+services:
+  api:
+    command:
+      - sh
+      - -c
+      - exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}" --reload --reload-dir /app/app
+    volumes:
+      - ./backend/app:/app/app
+
+  mobile:
+    volumes:
+      - ./mobile:/app
+      - /app/node_modules

@@ -1,0 +1,30 @@
+# Dependencies and build output are installed inside the image
+node_modules/
+**/node_modules/
+
+# Expo / Metro caches and exported bundles
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+
+# Native build output (the committed android/ source is NOT needed to bundle JS,
+# and .cxx/build folders are hundreds of megabytes)
+android/app/build/
+android/build/
+android/.cxx/
+android/.gradle/
+android/local.properties
+android/app/.cxx/
+ios/Pods/
+ios/build/
+
+# Local configuration - passed as environment variables by docker compose
+.env
+.env.*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

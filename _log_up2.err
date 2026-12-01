@@ -1,0 +1,11 @@
+ Container spentra-db-1 Recreate 
+ Container spentra-db-1 Recreated 
+ Container spentra-api-1 Recreate 
+ Container spentra-api-1 Recreated 
+ Container spentra-db-1 Starting 
+ Container spentra-db-1 Started 
+ Container spentra-db-1 Waiting 
+ Container spentra-db-1 Healthy 
+ Container spentra-api-1 Starting 
+ Container spentra-api-1 Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint spentra-api-1 (c3d3d6c29c9f5f2a6d8f6e89107c9d29de33e65cc288d6eafec4bcbf367f154c): Bind for 0.0.0.0:8000 failed: port is already allocated 
+Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint spentra-api-1 (c3d3d6c29c9f5f2a6d8f6e89107c9d29de33e65cc288d6eafec4bcbf367f154c): Bind for 0.0.0.0:8000 failed: port is already allocated

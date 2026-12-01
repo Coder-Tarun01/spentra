@@ -1,0 +1,12 @@
+# Spentra API - runtime dependencies
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+SQLAlchemy>=2.0.30
+psycopg2-binary>=2.9.9
+pydantic>=2.8.0
+pydantic-settings>=2.4.0
+email-validator>=2.2.0
+python-dotenv>=1.0.1
+# IANA timezone database. Required on Windows (and slim containers) because
+# `zoneinfo` has no system tz database there.
+tzdata>=2024.1

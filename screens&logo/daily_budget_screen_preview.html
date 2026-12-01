@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Daily Budget</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter and Phosphor Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .mobile-container {
+            width: 100%;
+            max-width: 400px;
+            height: 812px;
+            background-color: #ffffff;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            margin: 20px auto;
+            border: 8px solid #1e293b;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <!-- Mobile Phone Frame Preview -->
+    <div class="mobile-container">
+        
+        <!-- Status Bar Simulation -->
+        <div class="px-6 pt-3 pb-2 flex justify-between items-center text-xs font-semibold text-slate-700 bg-white">
+            <span>9:41</span>
+            <div class="flex items-center space-x-1.5">
+                <i class="ph-fill ph-cell-signal-high"></i>
+                <i class="ph-fill ph-wifi-high"></i>
+                <i class="ph-fill ph-battery-charging text-emerald-500"></i>
+            </div>
+        </div>
+
+        <!-- Top Header Section -->
+        <div class="px-6 py-3 flex justify-between items-center bg-white border-b border-slate-100">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 shadow-sm border border-blue-100">
+                    <i class="ph-fill ph-wallet text-base"></i>
+                </div>
+                <h1 class="text-base font-bold text-slate-800">Daily Budget</h1>
+            </div>
+            <button class="w-9 h-9 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition relative">
+                <i class="ph ph-bell text-lg"></i>
+                <span class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full"></span>
+            </button>
+        </div>
+
+        <!-- Main Scrollable Content -->
+        <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4 bg-white">
+            
+            <!-- Month & Salary Card -->
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-5 rounded-2xl shadow-lg relative overflow-hidden">
+                <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white/5 rounded-full pointer-events-none"></div>
+                <div class="flex justify-between items-center mb-3">
+                    <div>
+                        <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Current Month</p>
+                        <h2 class="text-sm font-bold text-slate-200">October 2026 <span class="text-xs font-normal text-emerald-400">(31 Days)</span></h2>
+                    </div>
+                    <span class="bg-blue-500/20 text-blue-300 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-blue-500/30">Auto-Split Active</span>
+                </div>
+
+                <div class="pt-3 border-t border-slate-700/60 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">Monthly Salary Input</span>
+                        <div class="flex items-center space-x-1 mt-0.5">
+                            <span class="text-lg font-bold text-white">₹</span>
+                            <input type="text" value="30,000" class="bg-transparent text-white font-bold text-lg w-28 focus:outline-none border-b border-dashed border-slate-500">
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[11px] text-slate-400 block">Daily Allowance</span>
+                        <span class="text-lg font-bold text-emerald-400">₹967.74 <span class="text-[10px] font-normal text-slate-400">/day</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Spending Overview Card -->
+            <div class="bg-blue-50/60 border border-blue-100 rounded-2xl p-4 shadow-sm">
+                <div class="flex justify-between items-center mb-3">
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Today's Budget Summary</h3>
+                        <p class="text-[10px] text-slate-500">Saturday, Oct 24 • Day 27 of 31</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold">
+                        28%
+                    </div>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="grid grid-cols-3 gap-2 my-3 text-center">
+                    <div class="bg-white p-2.5 rounded-xl border border-slate-100 shadow-2xs">
+                        <span class="text-[10px] text-slate-400 block font-medium">Daily Limit</span>
+                        <span class="text-xs font-bold text-slate-800">₹968</span>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-slate-100 shadow-2xs">
+                        <span class="text-[10px] text-slate-400 block font-medium">Spent Today</span>
+                        <span class="text-xs font-bold text-rose-600">₹450</span>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-slate-100 shadow-2xs">
+                        <span class="text-[10px] text-slate-400 block font-medium">Remaining</span>
+                        <span class="text-xs font-bold text-emerald-600">₹518</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mb-3">
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div class="bg-blue-600 h-full rounded-full" style="width: 46%;"></div>
+                    </div>
+                </div>
+
+                <!-- Motivational Badge -->
+                <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs px-3 py-2 rounded-xl flex items-center space-x-2 font-medium">
+                    <i class="ph-fill ph-check-circle text-emerald-600 text-base"></i>
+                    <span>You're on track! Save ₹518 more today 🎉</span>
+                </div>
+            </div>
+
+            <!-- Today's Transactions Affecting Daily Budget -->
+            <div>
+                <div class="flex justify-between items-center mb-2.5">
+                    <h3 class="font-bold text-slate-800 text-xs">Today's Expenses</h3>
+                    <button class="text-xs font-semibold text-blue-600 hover:underline flex items-center space-x-1">
+                        <i class="ph ph-plus text-sm"></i>
+                        <span>Add Expense</span>
+                    </button>
+                </div>
+
+                <div class="space-y-2.5">
+                    <!-- Transaction Item 1 -->
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-base">
+                                <i class="ph ph-coffee"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Cafe Coffee Day</h4>
+                                <p class="text-[10px] text-slate-400">10:30 AM • UPI</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-rose-600">-₹150</span>
+                    </div>
+
+                    <!-- Transaction Item 2 -->
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-base">
+                                <i class="ph ph-fork-knife"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Swiggy Lunch</h4>
+                                <p class="text-[10px] text-slate-400">01:45 PM • Google Pay</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-rose-600">-₹300</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar (4 Sections) -->
+        <div class="bg-white border-t border-slate-200 py-2.5 px-6 flex justify-around items-center text-center">
+            <!-- Dashboard Tab -->
+            <button class="flex flex-col items-center text-slate-400 hover:text-slate-600 space-y-0.5 transition">
+                <i class="ph ph-squares-four text-xl"></i>
+                <span class="text-[10px] font-medium">Dashboard</span>
+            </button>
+            <!-- Transactions Tab -->
+            <button class="flex flex-col items-center text-slate-400 hover:text-slate-600 space-y-0.5 transition">
+                <i class="ph ph-receipt text-xl"></i>
+                <span class="text-[10px] font-medium">Transactions</span>
+            </button>
+            <!-- Active Tab: Daily Budget -->
+            <button class="flex flex-col items-center text-blue-600 space-y-0.5">
+                <i class="ph-fill ph-calendar-check text-xl"></i>
+                <span class="text-[10px] font-bold">Daily Budget</span>
+            </button>
+            <!-- Profile Tab -->
+            <button class="flex flex-col items-center text-slate-400 hover:text-slate-600 space-y-0.5 transition">
+                <i class="ph ph-user text-xl"></i>
+                <span class="text-[10px] font-medium">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

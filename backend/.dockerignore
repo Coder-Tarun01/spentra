@@ -1,0 +1,28 @@
+# Python virtualenv / caches (the committed .venv is broken and must never be copied)
+.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local configuration points at a developer machine - compose supplies env vars
+.env
+.env.*
+!.env.example
+
+# Local databases, logs and smoke-test artefacts
+*.db
+*.sqlite3
+*.log
+scripts/smoke_output/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

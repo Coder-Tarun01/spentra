@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Profile</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter and Phosphor Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .mobile-container {
+            width: 100%;
+            max-width: 400px;
+            height: 812px;
+            background-color: #ffffff;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            margin: 20px auto;
+            border: 8px solid #1e293b;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <!-- Mobile Phone Frame Preview -->
+    <div class="mobile-container">
+        
+        <!-- Status Bar Simulation -->
+        <div class="px-6 pt-3 pb-2 flex justify-between items-center text-xs font-semibold text-slate-700 bg-white">
+            <span>9:41</span>
+            <div class="flex items-center space-x-1.5">
+                <i class="ph-fill ph-cell-signal-high"></i>
+                <i class="ph-fill ph-wifi-high"></i>
+                <i class="ph-fill ph-battery-charging text-emerald-500"></i>
+            </div>
+        </div>
+
+        <!-- Top Header Section -->
+        <div class="px-6 py-3 flex justify-between items-center bg-white border-b border-slate-100">
+            <h1 class="text-base font-bold text-slate-800">Profile & Settings</h1>
+            <div class="flex items-center space-x-2">
+                <button class="w-9 h-9 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition relative">
+                    <i class="ph ph-bell text-lg"></i>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full"></span>
+                </button>
+                <button class="w-9 h-9 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition">
+                    <i class="ph ph-gear text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content -->
+        <div class="flex-1 overflow-y-auto px-6 py-4 space-y-5 bg-white">
+            
+            <!-- User Profile Card -->
+            <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-5 rounded-2xl shadow-md relative overflow-hidden flex items-center space-x-4">
+                <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full pointer-events-none"></div>
+                
+                <!-- Avatar with Initials -->
+                <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white font-bold text-xl shadow-inner border border-white/30 shrink-0">
+                    IT
+                </div>
+                
+                <div class="flex-1 min-w-0">
+                    <h2 class="text-base font-bold tracking-tight truncate">Inti Tarun Sai Kumar</h2>
+                    <p class="text-xs text-blue-100 truncate mt-0.5">tarun.sai@example.com</p>
+                    <button onclick="alert('Edit profile modal opened!')" class="mt-2.5 inline-flex items-center space-x-1.5 bg-white/20 hover:bg-white/30 text-white text-[11px] font-semibold px-3 py-1 rounded-full backdrop-blur-md transition">
+                        <i class="ph ph-pencil-simple text-xs"></i>
+                        <span>Edit Profile</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Account Summary Stats Card -->
+            <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 shadow-2xs">
+                    <span class="text-[10px] text-slate-400 block font-medium">Monthly Budget</span>
+                    <span class="text-xs font-bold text-slate-800 mt-0.5 block">₹30,000</span>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 shadow-2xs">
+                    <span class="text-[10px] text-slate-400 block font-medium">Linked Accounts</span>
+                    <span class="text-xs font-bold text-blue-600 mt-0.5 block">3 Banks</span>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 shadow-2xs">
+                    <span class="text-[10px] text-slate-400 block font-medium">Savings Streak</span>
+                    <span class="text-xs font-bold text-emerald-600 mt-0.5 block">14 Days 🔥</span>
+                </div>
+            </div>
+
+            <!-- Grouped Settings Sections -->
+            <div class="space-y-4">
+                
+                <!-- App Preferences -->
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Preferences</p>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden divide-y divide-slate-100">
+                        <div class="flex items-center justify-between p-3.5 hover:bg-slate-100/50 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-base">
+                                    <i class="ph ph-currency-inr"></i>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-700">Currency Format</span>
+                            </div>
+                            <span class="text-xs font-medium text-slate-400">INR (₹)</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3.5 hover:bg-slate-100/50 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-base">
+                                    <i class="ph ph-moon"></i>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-700">Dark Mode Theme</span>
+                            </div>
+                            <!-- Custom Toggle Switch -->
+                            <div class="w-9 h-5 bg-slate-300 rounded-full p-0.5 cursor-pointer transition">
+                                <div class="w-4 h-4 bg-white rounded-full shadow-md"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications & Alerts -->
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Daily Notifications</p>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden divide-y divide-slate-100">
+                        <div class="flex items-center justify-between p-3.5 hover:bg-slate-100/50 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-base">
+                                    <i class="ph ph-sun"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-semibold text-slate-700 block">Morning Motivation (8:00 AM)</span>
+                                    <span class="text-[10px] text-slate-400">Daily budget limit alert</span>
+                                </div>
+                            </div>
+                            <div class="w-9 h-5 bg-blue-600 rounded-full p-0.5 cursor-pointer transition flex justify-end">
+                                <div class="w-4 h-4 bg-white rounded-full shadow-md"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3.5 hover:bg-slate-100/50 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-base">
+                                    <i class="ph ph-moon-stars"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-semibold text-slate-700 block">Night Summary (11:00 PM)</span>
+                                    <span class="text-[10px] text-slate-400">Daily spending report</span>
+                                </div>
+                            </div>
+                            <div class="w-9 h-5 bg-blue-600 rounded-full p-0.5 cursor-pointer transition flex justify-end">
+                                <div class="w-4 h-4 bg-white rounded-full shadow-md"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data & Security -->
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Security & Data</p>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden divide-y divide-slate-100">
+                        <div class="flex items-center justify-between p-3.5 hover:bg-slate-100/50 transition cursor-pointer">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-base">
+                                    <i class="ph ph-export"></i>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-700">Export Transactions (CSV)</span>
+                            </div>
+                            <i class="ph ph-caret-right text-slate-400 text-sm"></i>
+                        </div>
+                        <div class="flex items-center justify-between p-3.5 hover:bg-slate-100/50 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-base">
+                                    <i class="ph ph-fingerprint"></i>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-700">Biometric App Lock</span>
+                            </div>
+                            <div class="w-9 h-5 bg-blue-600 rounded-full p-0.5 cursor-pointer transition flex justify-end">
+                                <div class="w-4 h-4 bg-white rounded-full shadow-md"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support & About -->
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Support & About</p>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden divide-y divide-slate-100">
+                        <div class="flex items-center justify-between p-3.5 hover:bg-slate-100/50 transition cursor-pointer">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center text-base">
+                                    <i class="ph ph-question"></i>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-700">Help & FAQ</span>
+                            </div>
+                            <i class="ph ph-caret-right text-slate-400 text-sm"></i>
+                        </div>
+                        <div class="flex items-center justify-between p-3.5 hover:bg-slate-100/50 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center text-base">
+                                    <i class="ph ph-info"></i>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-700">App Version</span>
+                            </div>
+                            <span class="text-xs font-medium text-slate-400">v1.0.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logout Button -->
+                <div class="pt-2 pb-4">
+                    <button onclick="alert('Logged out successfully.')" class="w-full py-3 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-2xl font-bold text-xs flex items-center justify-center space-x-2 transition shadow-2xs">
+                        <i class="ph ph-sign-out text-base"></i>
+                        <span>Log Out</span>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar (4 Sections) -->
+        <div class="bg-white border-t border-slate-200 py-2.5 px-6 flex justify-around items-center text-center">
+            <!-- Dashboard Tab -->
+            <button class="flex flex-col items-center text-slate-400 hover:text-slate-600 space-y-0.5 transition">
+                <i class="ph ph-squares-four text-xl"></i>
+                <span class="text-[10px] font-medium">Dashboard</span>
+            </button>
+            <!-- Transactions Tab -->
+            <button class="flex flex-col items-center text-slate-400 hover:text-slate-600 space-y-0.5 transition">
+                <i class="ph ph-receipt text-xl"></i>
+                <span class="text-[10px] font-medium">Transactions</span>
+            </button>
+            <!-- Daily Budget Tab -->
+            <button class="flex flex-col items-center text-slate-400 hover:text-slate-600 space-y-0.5 transition">
+                <i class="ph ph-calendar-check text-xl"></i>
+                <span class="text-[10px] font-medium">Daily Budget</span>
+            </button>
+            <!-- Active Tab: Profile -->
+            <button class="flex flex-col items-center text-blue-600 space-y-0.5">
+                <i class="ph-fill ph-user text-xl"></i>
+                <span class="text-[10px] font-bold">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+    "status":  "ok",
+    "service":  "Spentra API",
+    "version":  "1.0.0",
+    "timezone":  "Asia/Kolkata",
+    "database":  "postgresql"
+}

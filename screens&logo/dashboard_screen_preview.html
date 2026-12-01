@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter and Phosphor Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .mobile-container {
+            width: 100%;
+            max-width: 400px;
+            height: 812px;
+            background-color: #ffffff;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            margin: 20px auto;
+            border: 8px solid #1e293b;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <!-- Mobile Phone Frame Preview -->
+    <div class="mobile-container">
+        
+        <!-- Status Bar Simulation -->
+        <div class="px-6 pt-3 pb-2 flex justify-between items-center text-xs font-semibold text-slate-700 bg-white">
+            <span>9:41</span>
+            <div class="flex items-center space-x-1.5">
+                <i class="ph-fill ph-cell-signal-high"></i>
+                <i class="ph-fill ph-wifi-high"></i>
+                <i class="ph-fill ph-battery-charging text-emerald-500"></i>
+            </div>
+        </div>
+
+        <!-- Top Header Section -->
+        <div class="px-6 py-3 flex justify-between items-center bg-white border-b border-slate-100">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-base shadow-sm">
+                    T
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-medium">Welcome back,</p>
+                    <h1 class="text-sm font-bold text-slate-800">Hello, Tarun</h1>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button class="w-9 h-9 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition">
+                    <i class="ph ph-bell text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content -->
+        <div class="flex-1 overflow-y-auto px-6 py-4 space-y-5 bg-white">
+            
+            <!-- Summary Card -->
+            <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-5 rounded-2xl shadow-lg relative overflow-hidden">
+                <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-xs text-blue-100 font-medium">Monthly Budget / Salary</p>
+                        <h2 class="text-2xl font-bold tracking-tight">₹30,000</h2>
+                    </div>
+                    <span class="bg-white/20 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">Active</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 my-3 pt-3 border-t border-white/10 text-sm">
+                    <div>
+                        <span class="text-[11px] text-blue-200 block">Spent So Far</span>
+                        <span class="font-semibold text-base">₹11,500</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-blue-200 block">Remaining</span>
+                        <span class="font-semibold text-base text-emerald-300">₹18,500</span>
+                    </div>
+                </div>
+
+                <!-- Smooth Progress Bar -->
+                <div class="mt-2">
+                    <div class="flex justify-between text-[11px] text-blue-100 mb-1">
+                        <span>Progress (38% spent)</span>
+                        <span>62% left</span>
+                    </div>
+                    <div class="w-full bg-black/20 h-2 rounded-full overflow-hidden">
+                        <div class="bg-emerald-400 h-full rounded-full" style="width: 38%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="alert('Action triggered!')" class="flex items-center justify-center space-x-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 py-3 px-4 rounded-xl font-medium text-xs transition shadow-sm">
+                    <i class="ph ph-plus-circle text-blue-600 text-lg"></i>
+                    <span>Add Expense</span>
+                </button>
+                <button class="flex items-center justify-center space-x-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 py-3 px-4 rounded-xl font-medium text-xs transition shadow-sm">
+                    <i class="ph ph-chart-donut text-indigo-600 text-lg"></i>
+                    <span>View Analytics</span>
+                </button>
+            </div>
+
+            <!-- Recent Transactions List -->
+            <div>
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-bold text-slate-800 text-sm">Recent Transactions</h3>
+                    <a href="#" class="text-xs font-semibold text-blue-600 hover:underline">See All</a>
+                </div>
+
+                <div class="space-y-2.5">
+                    <!-- Transaction Item 1 -->
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-lg">
+                                <i class="ph ph-fork-knife"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Swiggy Food Delivery</h4>
+                                <p class="text-[10px] text-slate-400">Today, 08:30 PM • UPI</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-rose-600">-₹450</span>
+                    </div>
+
+                    <!-- Transaction Item 2 -->
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-lg">
+                                <i class="ph ph-shopping-bag"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">D-Mart Groceries</h4>
+                                <p class="text-[10px] text-slate-400">Yesterday, 02:15 PM • HDFC</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-rose-600">-₹2,120</span>
+                    </div>
+
+                    <!-- Transaction Item 3 -->
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg">
+                                <i class="ph ph-gas-pump"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">HP Petrol Pump</h4>
+                                <p class="text-[10px] text-slate-400">22 Oct, 10:00 AM • GPay</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-rose-600">-₹500</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar (4 Sections) -->
+        <div class="bg-white border-t border-slate-200 py-2.5 px-6 flex justify-around items-center text-center">
+            <!-- Active Tab: Dashboard -->
+            <button class="flex flex-col items-center text-blue-600 space-y-0.5">
+                <i class="ph-fill ph-squares-four text-xl"></i>
+                <span class="text-[10px] font-bold">Dashboard</span>
+            </button>
+            <!-- Transactions Tab -->
+            <button class="flex flex-col items-center text-slate-400 hover:text-slate-600 space-y-0.5 transition">
+                <i class="ph ph-receipt text-xl"></i>
+                <span class="text-[10px] font-medium">Transactions</span>
+            </button>
+            <!-- Daily Budget Tab -->
+            <button class="flex flex-col items-center text-slate-400 hover:text-slate-600 space-y-0.5 transition">
+                <i class="ph ph-calendar-check text-xl"></i>
+                <span class="text-[10px] font-medium">Daily Budget</span>
+            </button>
+            <!-- Profile Tab -->
+            <button class="flex flex-col items-center text-slate-400 hover:text-slate-600 space-y-0.5 transition">
+                <i class="ph ph-user text-xl"></i>
+                <span class="text-[10px] font-medium">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

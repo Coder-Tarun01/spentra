@@ -1,0 +1,111 @@
+# Spentra - container stack (FastAPI API + PostgreSQL 16)
+#
+#   docker compose up --build -d                      API on http://localhost:8000
+#   docker compose --profile test run --rm api-test   backend pytest suite
+#   docker compose --profile mobile up mobile         Expo/Metro on :8081
+#
+# All values come from the repo-root `.env` file - copy `.env.docker.example`
+# to `.env` first. Every setting has a safe default, so plain
+# `docker compose up` also works without a `.env`.
+
+name: spentra
+
+services:
+  # -------------------------------------------------------------------------
+  # PostgreSQL 16 - the production database used by the API
+  # -------------------------------------------------------------------------
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-spentra}
+      # Keep the cluster in a sub-directory so the volume root stays clean.
+      PGDATA: /var/lib/postgresql/data/pgdata
+    # The database is intentionally NOT published on the host: this project's
+    # README also runs a local PostgreSQL service, and binding 5432 twice fails.
+    # Use `docker compose exec db psql -U postgres -d spentra` instead, or add
+    #   ports: ["5433:5432"]
+    # here when you need a GUI client from the host.
+    volumes:
+      - spentra_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+
+  # -------------------------------------------------------------------------
+  # FastAPI application (tables + bootstrap data are created on startup)
+  # -------------------------------------------------------------------------
+  api:
+    build:
+      context: ./backend
+      target: runtime
+    image: spentra-api:local
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-spentra}
+      API_PREFIX: ${API_PREFIX:-/api}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Kolkata}
+      DEFAULT_USER_NAME: ${DEFAULT_USER_NAME:-Inti Tarun Sai Kumar}
+      DEFAULT_USER_EMAIL: ${DEFAULT_USER_EMAIL:-tarun.sai@example.com}
+      DEFAULT_USER_SALARY: ${DEFAULT_USER_SALARY:-30000}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+      SQL_ECHO: ${SQL_ECHO:-false}
+      PORT: "8000"
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+  # -------------------------------------------------------------------------
+  # Backend test suite (SQLite, no database required)
+  #   docker compose --profile test run --rm api-test
+  # -------------------------------------------------------------------------
+  api-test:
+    profiles: ["test"]
+    build:
+      context: ./backend
+      target: test
+    image: spentra-api:test
+    environment:
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Kolkata}
+      SEED_DEMO_DATA: "false"
+    command: ["python", "-m", "pytest", "-q"]
+
+  # -------------------------------------------------------------------------
+  # Expo / Metro bundler for the mobile app (optional)
+  #   docker compose --profile mobile up mobile
+  # Set LAN_HOST_IP and EXPO_PUBLIC_API_URL in `.env` so the phone can reach
+  # both Metro and the API.
+  # -------------------------------------------------------------------------
+  mobile:
+    profiles: ["mobile"]
+    build:
+      context: ./mobile
+    image: spentra-mobile:local
+    stdin_open: true
+    tty: true
+    depends_on:
+      api:
+        condition: service_started
+    environment:
+      # Inlined into the JS bundle by Metro (EXPO_PUBLIC_* prefix).
+      EXPO_PUBLIC_API_URL: ${EXPO_PUBLIC_API_URL:-http://localhost:8000}
+      # Host the phone uses to download the bundle (your machine's LAN IP).
+      REACT_NATIVE_PACKAGER_HOSTNAME: ${LAN_HOST_IP:-127.0.0.1}
+      EXPO_NO_TELEMETRY: "1"
+      CI: "1"
+    ports:
+      - "8081:8081"
+      - "19000:19000"
+      - "19001:19001"
+      - "19002:19002"
+
+volumes:
+  spentra_pgdata:
